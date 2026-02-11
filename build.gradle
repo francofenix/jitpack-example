@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '9.3.0'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+jar {
+    manifest {
+        attributes "Main-Class": "org.example.Main"
+    }
+
+}
+
+dependencies {
+    shadow "com.soundicly:jnanoid-enhanced:main-SNAPSHOT"
+}
+repositories {
+    mavenCentral()
+
+    maven {
+        url "https://jitpack.io"
+        name "JitPack"
+    }
+}
+shadowJar {
+    configurations = [project.configurations.shadow]
+    archiveClassifier = "shadow"
+    relocate "com.soundicly.jnanoidenhanced", "org.example.Main"
+}
